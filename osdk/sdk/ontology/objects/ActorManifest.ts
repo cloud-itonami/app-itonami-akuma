@@ -3,6 +3,8 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { ProbePlan } from './ProbePlan.js';
 import type { MigrationTask } from './MigrationTask.js';
+import type { RepositoryAnchor } from './RepositoryAnchor.js';
+import type { SekaiShushuDomain } from './SekaiShushuDomain.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -18,42 +20,46 @@ import type {
 
 export namespace ActorManifest {
   export type PropertyKeys =
-    | 'actorName'
+    | 'actorDid'
+    | 'canonicalTargetId'
     | 'createdAt'
-    | 'didDocument'
     | 'egressPermitted'
     | 'executionMode'
-    | 'governanceCharter'
+    | 'governanceCharterVersion'
     | 'governanceStatus'
+    | 'lastPublishedAt'
     | 'manifestId'
-    | 'manifestVersion'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly authorizedPlans: ProbePlan.ObjectSet;
+    readonly canonicalDomain: $SingleLinkAccessor<SekaiShushuDomain>;
+    readonly governedPlans: ProbePlan.ObjectSet;
     readonly migrationTasks: MigrationTask.ObjectSet;
+    readonly repositoryAnchor: $SingleLinkAccessor<RepositoryAnchor>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'ActorName'
+     *   display name: 'ActorDid'
      */
-    readonly actorName: $PropType['string'] | undefined;
+    readonly actorDid: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'CreatedAt'
      */
     readonly createdAt: $PropType['timestamp'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'DidDocument'
-     */
-    readonly didDocument: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -69,9 +75,9 @@ export namespace ActorManifest {
     /**
      *   property status: active
      *
-     *   display name: 'GovernanceCharter'
+     *   display name: 'GovernanceCharterVersion'
      */
-    readonly governanceCharter: $PropType['string'] | undefined;
+    readonly governanceCharterVersion: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -81,15 +87,27 @@ export namespace ActorManifest {
     /**
      *   property status: active
      *
+     *   display name: 'LastPublishedAt'
+     */
+    readonly lastPublishedAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'ManifestId'
      */
     readonly manifestId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'ManifestVersion'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly manifestVersion: $PropType['integer'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -132,7 +150,7 @@ export interface ActorManifest extends $ObjectTypeDefinition {
     strictProps: ActorManifest.StrictProps;
     requiredProps: 'manifestId';
     apiName: 'ActorManifest';
-    description: 'Governance declaration for the akuma actor identity and its authorized scope.';
+    description: 'Declarative identity and governance manifest for the akuma authorized red-team probing actor boundary.';
     displayName: 'Actor Manifest';
     icon: {
       type: 'blueprint';
@@ -141,14 +159,16 @@ export interface ActorManifest extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      authorizedPlans: $ObjectMetadata.Link<ProbePlan, true>;
+      canonicalDomain: $ObjectMetadata.Link<SekaiShushuDomain, false>;
+      governedPlans: $ObjectMetadata.Link<ProbePlan, true>;
       migrationTasks: $ObjectMetadata.Link<MigrationTask, true>;
+      repositoryAnchor: $ObjectMetadata.Link<RepositoryAnchor, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'manifestId';
@@ -157,21 +177,21 @@ export interface ActorManifest extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ActorName'
+       *   display name: 'ActorDid'
        */
-      actorName: $PropertyDef<'string', 'nullable', 'single'>;
+      actorDid: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'CreatedAt'
        */
       createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'DidDocument'
-       */
-      didDocument: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -187,9 +207,9 @@ export interface ActorManifest extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'GovernanceCharter'
+       *   display name: 'GovernanceCharterVersion'
        */
-      governanceCharter: $PropertyDef<'string', 'nullable', 'single'>;
+      governanceCharterVersion: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -199,15 +219,27 @@ export interface ActorManifest extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'LastPublishedAt'
+       */
+      lastPublishedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'ManifestId'
        */
       manifestId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ManifestVersion'
+       *   display name: 'OntologyVerificationState'
        */
-      manifestVersion: $PropertyDef<'integer', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

@@ -3,7 +3,6 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { EffectDescription } from './EffectDescription.js';
 import type { ActorManifest } from './ActorManifest.js';
-import type { ContractTest } from './ContractTest.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -19,25 +18,33 @@ import type {
 
 export namespace ProbePlan {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isActive'
     | 'manifestId'
+    | 'ontologyVerificationState'
     | 'planId'
     | 'planName'
-    | 'targetScope'
+    | 'repositoryAnchorId'
+    | 'riskScore'
+    | 'totalEffects'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly authorizingActor: $SingleLinkAccessor<ActorManifest>;
     readonly effects: EffectDescription.ObjectSet;
-    readonly validationTests: ContractTest.ObjectSet;
+    readonly governingManifest: $SingleLinkAccessor<ActorManifest>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -65,15 +72,15 @@ export namespace ProbePlan {
     /**
      *   property status: active
      *
-     *   display name: 'IsActive'
-     */
-    readonly isActive: $PropType['boolean'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'ManifestId'
      */
     readonly manifestId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -89,9 +96,21 @@ export namespace ProbePlan {
     /**
      *   property status: active
      *
-     *   display name: 'TargetScope'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly targetScope: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RiskScore'
+     */
+    readonly riskScore: $PropType['double'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TotalEffects'
+     */
+    readonly totalEffects: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
@@ -134,7 +153,7 @@ export interface ProbePlan extends $ObjectTypeDefinition {
     strictProps: ProbePlan.StrictProps;
     requiredProps: 'planId';
     apiName: 'ProbePlan';
-    description: 'A pure plan artifact describing a sequence of probing effects without executing them.';
+    description: 'A structured plan aggregating multiple effect descriptions into a coherent probing sequence for authorized red-team operations.';
     displayName: 'Probe Plan';
     icon: {
       type: 'blueprint';
@@ -143,20 +162,25 @@ export interface ProbePlan extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      authorizingActor: $ObjectMetadata.Link<ActorManifest, false>;
       effects: $ObjectMetadata.Link<EffectDescription, true>;
-      validationTests: $ObjectMetadata.Link<ContractTest, true>;
+      governingManifest: $ObjectMetadata.Link<ActorManifest, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'planId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -184,15 +208,15 @@ export interface ProbePlan extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsActive'
-       */
-      isActive: $PropertyDef<'boolean', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'ManifestId'
        */
       manifestId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -208,9 +232,21 @@ export interface ProbePlan extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'TargetScope'
+       *   display name: 'RepositoryAnchorId'
        */
-      targetScope: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RiskScore'
+       */
+      riskScore: $PropertyDef<'double', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TotalEffects'
+       */
+      totalEffects: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *

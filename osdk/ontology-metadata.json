@@ -2,7 +2,7 @@
   "actionTypes": {
     "describe-effect": {
       "apiName": "describe-effect",
-      "description": "Record a new effect description produced by the murakumo planning boundary.",
+      "description": "Invokes the akuma.murakumo planning boundary to produce a new effect description from probe input parameters.",
       "displayName": "Describe Effect",
       "operations": [
         {
@@ -11,6 +11,24 @@
         }
       ],
       "parameters": {
+        "authoredAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "AuthoredAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -20,30 +38,21 @@
           "required": true,
           "typeClasses": []
         },
+        "effectCategory": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "EffectCategory",
+          "required": true,
+          "typeClasses": []
+        },
         "effectId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
           "displayName": "EffectId",
-          "required": true,
-          "typeClasses": []
-        },
-        "effectPayload": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "EffectPayload",
-          "required": true,
-          "typeClasses": []
-        },
-        "effectType": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "EffectType",
           "required": true,
           "typeClasses": []
         },
@@ -82,15 +91,6 @@
               }
             }
           }
-        },
-        "generatedAt": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "GeneratedAt",
-          "required": false,
-          "typeClasses": []
         },
         "governanceStatus": {
           "dataType": {
@@ -136,12 +136,48 @@
           "required": true,
           "typeClasses": []
         },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
         "planId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
           "displayName": "PlanId",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "targetSurface": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "TargetSurface",
+          "required": true,
+          "typeClasses": []
+        },
+        "testId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "TestId",
           "required": false,
           "typeClasses": []
         },
@@ -169,7 +205,7 @@
     },
     "generate-probe-plan": {
       "apiName": "generate-probe-plan",
-      "description": "Create a new probe plan artifact describing authorized probing effects.",
+      "description": "Creates a new probe plan by aggregating validated effect descriptions into a coherent probing sequence.",
       "displayName": "Generate Probe Plan",
       "operations": [
         {
@@ -178,6 +214,15 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -258,21 +303,21 @@
             }
           }
         },
-        "isActive": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "IsActive",
-          "required": true,
-          "typeClasses": []
-        },
         "manifestId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
           "displayName": "ManifestId",
+          "required": false,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
           "required": false,
           "typeClasses": []
         },
@@ -294,12 +339,30 @@
           "required": true,
           "typeClasses": []
         },
-        "targetScope": {
+        "repositoryAnchorId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "TargetScope",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "riskScore": {
+          "dataType": {
+            "type": "double"
+          },
+          "description": "",
+          "displayName": "RiskScore",
+          "required": true,
+          "typeClasses": []
+        },
+        "totalEffects": {
+          "dataType": {
+            "type": "integer"
+          },
+          "description": "",
+          "displayName": "TotalEffects",
           "required": true,
           "typeClasses": []
         },
@@ -327,7 +390,7 @@
     },
     "publish-actor-manifest": {
       "apiName": "publish-actor-manifest",
-      "description": "Publish or update the actor manifest with governance declarations.",
+      "description": "Publishes or updates the actor-manifest.jsonld with current governance declarations and DID identity.",
       "displayName": "Publish Actor Manifest",
       "operations": [
         {
@@ -336,13 +399,22 @@
         }
       ],
       "parameters": {
-        "actorName": {
+        "actorDid": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "ActorName",
+          "displayName": "ActorDid",
           "required": true,
+          "typeClasses": []
+        },
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
           "typeClasses": []
         },
         "createdAt": {
@@ -351,15 +423,6 @@
           },
           "description": "",
           "displayName": "CreatedAt",
-          "required": true,
-          "typeClasses": []
-        },
-        "didDocument": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "DidDocument",
           "required": true,
           "typeClasses": []
         },
@@ -399,12 +462,12 @@
             }
           }
         },
-        "governanceCharter": {
+        "governanceCharterVersion": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "GovernanceCharter",
+          "displayName": "GovernanceCharterVersion",
           "required": true,
           "typeClasses": []
         },
@@ -443,6 +506,15 @@
             }
           }
         },
+        "lastPublishedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "LastPublishedAt",
+          "required": true,
+          "typeClasses": []
+        },
         "manifestId": {
           "dataType": {
             "type": "string"
@@ -452,12 +524,21 @@
           "required": true,
           "typeClasses": []
         },
-        "manifestVersion": {
+        "ontologyVerificationState": {
           "dataType": {
-            "type": "integer"
+            "type": "string"
           },
           "description": "",
-          "displayName": "ManifestVersion",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
           "required": false,
           "typeClasses": []
         },
@@ -485,7 +566,7 @@
     },
     "resolve-migration-task": {
       "apiName": "resolve-migration-task",
-      "description": "Mark a migration task as resolved.",
+      "description": "Marks a migration task from MIGRATION-TODO.md as resolved and records the resolution timestamp.",
       "displayName": "Resolve Migration Task",
       "operations": [
         {
@@ -494,6 +575,15 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -592,12 +682,12 @@
           "required": false,
           "typeClasses": []
         },
-        "openedAt": {
+        "ontologyVerificationState": {
           "dataType": {
-            "type": "timestamp"
+            "type": "string"
           },
           "description": "",
-          "displayName": "OpenedAt",
+          "displayName": "OntologyVerificationState",
           "required": false,
           "typeClasses": []
         },
@@ -608,6 +698,24 @@
           "description": "",
           "displayName": "Priority",
           "required": true,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "resolvedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "ResolvedAt",
+          "required": false,
           "typeClasses": []
         },
         "taskDescription": {
@@ -652,7 +760,7 @@
     },
     "validate-contract": {
       "apiName": "validate-contract",
-      "description": "Run and record the result of a contract test against the planning boundary.",
+      "description": "Runs the contract test suite against akuma.murakumo to verify pure-function boundaries are maintained.",
       "displayName": "Validate Contract",
       "operations": [
         {
@@ -661,6 +769,15 @@
         }
       ],
       "parameters": {
+        "allPassed": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "AllPassed",
+          "required": true,
+          "typeClasses": []
+        },
         "assertionCount": {
           "dataType": {
             "type": "integer"
@@ -670,6 +787,15 @@
           "required": true,
           "typeClasses": []
         },
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -677,6 +803,15 @@
           "description": "",
           "displayName": "CreatedAt",
           "required": true,
+          "typeClasses": []
+        },
+        "effectId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "EffectId",
+          "required": false,
           "typeClasses": []
         },
         "egressPermitted": {
@@ -750,15 +885,6 @@
             }
           }
         },
-        "isPassing": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "IsPassing",
-          "required": true,
-          "typeClasses": []
-        },
         "lastRunAt": {
           "dataType": {
             "type": "timestamp"
@@ -768,12 +894,21 @@
           "required": false,
           "typeClasses": []
         },
-        "planId": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "PlanId",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
           "required": false,
           "typeClasses": []
         },
@@ -820,117 +955,109 @@
   },
   "actionTypesFullMetadata": {},
   "interfaceTypes": {
-    "DomainGovernedArtifact": {
+    "gov.DomainGovernedArtifact": {
       "allExtendsInterfaces": [],
       "allLinks": {},
       "allProperties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "allPropertiesV2": {},
-      "apiName": "DomainGovernedArtifact",
-      "description": "Common governed interface for cloud-itonami/app-itonami-akuma under ADR-2608130100 and ADR-0093.",
+      "apiName": "gov.DomainGovernedArtifact",
+      "description": "Canonical governed artifact interface imported from west-manifest governance-core.",
       "displayName": "DomainGovernedArtifact",
       "extendsInterfaces": [],
       "implementedByObjectTypes": [],
       "links": {},
       "properties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "propertiesV2": {},
-      "rid": "ri.interface.DomainGovernedArtifact"
+      "rid": "ri.interface.gov.DomainGovernedArtifact"
     }
   },
   "objectTypes": {
     "ActorManifest": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -939,10 +1066,10 @@
       },
       "linkTypes": [
         {
-          "apiName": "authorizedPlans",
+          "apiName": "governedPlans",
           "cardinality": "MANY",
-          "displayName": "authorizedPlans",
-          "linkTypeRid": "ri.ActorManifest.actor-authorizes-plan.ProbePlan",
+          "displayName": "governedPlans",
+          "linkTypeRid": "ri.ActorManifest.manifest-governs-plan.ProbePlan",
           "objectTypeApiName": "ProbePlan",
           "status": "ACTIVE"
         },
@@ -950,8 +1077,26 @@
           "apiName": "migrationTasks",
           "cardinality": "MANY",
           "displayName": "migrationTasks",
-          "linkTypeRid": "ri.ActorManifest.actor-tracks-migration.MigrationTask",
+          "linkTypeRid": "ri.ActorManifest.manifest-tracks-migration.MigrationTask",
           "objectTypeApiName": "MigrationTask",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "repositoryAnchor",
+          "cardinality": "ONE",
+          "displayName": "repositoryAnchor",
+          "foreignKeyPropertyApiName": "repositoryAnchorId",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.akuma-probe-planning-to-repository-anchor.ActorManifest",
+          "objectTypeApiName": "gov.RepositoryAnchor",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "canonicalDomain",
+          "cardinality": "ONE",
+          "displayName": "canonicalDomain",
+          "foreignKeyPropertyApiName": "canonicalTargetId",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.akuma-probe-planning-to-canonical-parent.ActorManifest",
+          "objectTypeApiName": "oac.SekaiShushuDomain",
           "status": "ACTIVE"
         }
       ],
@@ -959,7 +1104,7 @@
         "aliases": [],
         "apiName": "ActorManifest",
         "datasources": [],
-        "description": "Governance declaration for the akuma actor identity and its authorized scope.",
+        "description": "Declarative identity and governance manifest for the akuma authorized red-team probing actor boundary.",
         "displayName": "Actor Manifest",
         "icon": {
           "color": "#2D72D2",
@@ -969,12 +1114,24 @@
         "pluralDisplayName": "",
         "primaryKey": "manifestId",
         "properties": {
-          "actorName": {
+          "actorDid": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ActorName",
-            "rid": "ri.ActorManifest.actorName",
+            "displayName": "ActorDid",
+            "rid": "ri.ActorManifest.actorDid",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.ActorManifest.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -987,18 +1144,6 @@
             },
             "displayName": "CreatedAt",
             "rid": "ri.ActorManifest.createdAt",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "didDocument": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "DidDocument",
-            "rid": "ri.ActorManifest.didDocument",
             "status": {
               "type": "active"
             },
@@ -1029,12 +1174,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "governanceCharter": {
+          "governanceCharterVersion": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "GovernanceCharter",
-            "rid": "ri.ActorManifest.governanceCharter",
+            "displayName": "GovernanceCharterVersion",
+            "rid": "ri.ActorManifest.governanceCharterVersion",
             "status": {
               "type": "active"
             },
@@ -1053,6 +1198,18 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "lastPublishedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "LastPublishedAt",
+            "rid": "ri.ActorManifest.lastPublishedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "manifestId": {
             "dataType": {
               "type": "string"
@@ -1065,12 +1222,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "manifestVersion": {
+          "ontologyVerificationState": {
             "dataType": {
-              "type": "integer"
+              "type": "string"
             },
-            "displayName": "ManifestVersion",
-            "rid": "ri.ActorManifest.manifestVersion",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.ActorManifest.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.ActorManifest.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1111,7 +1280,7 @@
     "ContractTest": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1120,12 +1289,20 @@
       },
       "linkTypes": [
         {
-          "apiName": "validatedPlan",
+          "apiName": "validatedEffect",
           "cardinality": "ONE",
-          "displayName": "validatedPlan",
-          "foreignKeyPropertyApiName": "planId",
-          "linkTypeRid": "ri.ProbePlan.plan-validated-by-test.ContractTest",
-          "objectTypeApiName": "ProbePlan",
+          "displayName": "validatedEffect",
+          "foreignKeyPropertyApiName": "effectId",
+          "linkTypeRid": "ri.EffectDescription.effect-validated-by.ContractTest",
+          "objectTypeApiName": "EffectDescription",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "coveredEffects",
+          "cardinality": "MANY",
+          "displayName": "coveredEffects",
+          "linkTypeRid": "ri.ContractTest.test-covers-effect.EffectDescription",
+          "objectTypeApiName": "EffectDescription",
           "status": "ACTIVE"
         }
       ],
@@ -1133,7 +1310,7 @@
         "aliases": [],
         "apiName": "ContractTest",
         "datasources": [],
-        "description": "A test case validating the contract of the murakumo planning boundary.",
+        "description": "A test case validating the pure-function contract of akuma.murakumo, ensuring effect descriptions remain non-executing.",
         "displayName": "Contract Test",
         "icon": {
           "color": "#2D72D2",
@@ -1143,6 +1320,18 @@
         "pluralDisplayName": "",
         "primaryKey": "testId",
         "properties": {
+          "allPassed": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "AllPassed",
+            "rid": "ri.ContractTest.allPassed",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "assertionCount": {
             "dataType": {
               "type": "integer"
@@ -1155,12 +1344,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.ContractTest.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
             },
             "displayName": "CreatedAt",
             "rid": "ri.ContractTest.createdAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "effectId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "EffectId",
+            "rid": "ri.ContractTest.effectId",
             "status": {
               "type": "active"
             },
@@ -1203,18 +1416,6 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isPassing": {
-            "dataType": {
-              "type": "boolean"
-            },
-            "displayName": "IsPassing",
-            "rid": "ri.ContractTest.isPassing",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
           "lastRunAt": {
             "dataType": {
               "type": "timestamp"
@@ -1227,12 +1428,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "planId": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "PlanId",
-            "rid": "ri.ContractTest.planId",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.ContractTest.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.ContractTest.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1297,7 +1510,7 @@
     "EffectDescription": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1313,13 +1526,30 @@
           "linkTypeRid": "ri.ProbePlan.plan-contains-effect.EffectDescription",
           "objectTypeApiName": "ProbePlan",
           "status": "ACTIVE"
+        },
+        {
+          "apiName": "validatingTests",
+          "cardinality": "MANY",
+          "displayName": "validatingTests",
+          "linkTypeRid": "ri.EffectDescription.effect-validated-by.ContractTest",
+          "objectTypeApiName": "ContractTest",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "coveringTest",
+          "cardinality": "ONE",
+          "displayName": "coveringTest",
+          "foreignKeyPropertyApiName": "testId",
+          "linkTypeRid": "ri.ContractTest.test-covers-effect.EffectDescription",
+          "objectTypeApiName": "ContractTest",
+          "status": "ACTIVE"
         }
       ],
       "objectType": {
         "aliases": [],
         "apiName": "EffectDescription",
         "datasources": [],
-        "description": "A declarative description of a probing effect returned by murakumo pure functions.",
+        "description": "Pure-function output describing a probe effect without executing it; the core artifact produced by akuma.murakumo.",
         "displayName": "Effect Description",
         "icon": {
           "color": "#2D72D2",
@@ -1329,6 +1559,30 @@
         "pluralDisplayName": "",
         "primaryKey": "effectId",
         "properties": {
+          "authoredAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "AuthoredAt",
+            "rid": "ri.EffectDescription.authoredAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.EffectDescription.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1341,36 +1595,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "effectCategory": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "EffectCategory",
+            "rid": "ri.EffectDescription.effectCategory",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "effectId": {
             "dataType": {
               "type": "string"
             },
             "displayName": "EffectId",
             "rid": "ri.EffectDescription.effectId",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "effectPayload": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "EffectPayload",
-            "rid": "ri.EffectDescription.effectPayload",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "effectType": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "EffectType",
-            "rid": "ri.EffectDescription.effectType",
             "status": {
               "type": "active"
             },
@@ -1401,18 +1643,6 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "generatedAt": {
-            "dataType": {
-              "type": "timestamp"
-            },
-            "displayName": "GeneratedAt",
-            "rid": "ri.EffectDescription.generatedAt",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
           "governanceStatus": {
             "dataType": {
               "type": "string"
@@ -1437,12 +1667,60 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.EffectDescription.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "planId": {
             "dataType": {
               "type": "string"
             },
             "displayName": "PlanId",
             "rid": "ri.EffectDescription.planId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.EffectDescription.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "targetSurface": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "TargetSurface",
+            "rid": "ri.EffectDescription.targetSurface",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "testId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "TestId",
+            "rid": "ri.EffectDescription.testId",
             "status": {
               "type": "active"
             },
@@ -1483,7 +1761,7 @@
     "MigrationTask": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1492,11 +1770,11 @@
       },
       "linkTypes": [
         {
-          "apiName": "trackingActor",
+          "apiName": "trackingManifest",
           "cardinality": "ONE",
-          "displayName": "trackingActor",
+          "displayName": "trackingManifest",
           "foreignKeyPropertyApiName": "manifestId",
-          "linkTypeRid": "ri.ActorManifest.actor-tracks-migration.MigrationTask",
+          "linkTypeRid": "ri.ActorManifest.manifest-tracks-migration.MigrationTask",
           "objectTypeApiName": "ActorManifest",
           "status": "ACTIVE"
         }
@@ -1505,7 +1783,7 @@
         "aliases": [],
         "apiName": "MigrationTask",
         "datasources": [],
-        "description": "An outstanding task from the migration TODO list.",
+        "description": "An outstanding migration task tracked in MIGRATION-TODO.md for transitioning akuma artifacts to the target platform.",
         "displayName": "Migration Task",
         "icon": {
           "color": "#2D72D2",
@@ -1515,6 +1793,18 @@
         "pluralDisplayName": "",
         "primaryKey": "taskId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.MigrationTask.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1587,12 +1877,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "openedAt": {
+          "ontologyVerificationState": {
             "dataType": {
-              "type": "timestamp"
+              "type": "string"
             },
-            "displayName": "OpenedAt",
-            "rid": "ri.MigrationTask.openedAt",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.MigrationTask.ontologyVerificationState",
             "status": {
               "type": "active"
             },
@@ -1605,6 +1895,30 @@
             },
             "displayName": "Priority",
             "rid": "ri.MigrationTask.priority",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.MigrationTask.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "resolvedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "ResolvedAt",
+            "rid": "ri.MigrationTask.resolvedAt",
             "status": {
               "type": "active"
             },
@@ -1669,7 +1983,7 @@
     "ProbePlan": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1686,20 +2000,12 @@
           "status": "ACTIVE"
         },
         {
-          "apiName": "authorizingActor",
+          "apiName": "governingManifest",
           "cardinality": "ONE",
-          "displayName": "authorizingActor",
+          "displayName": "governingManifest",
           "foreignKeyPropertyApiName": "manifestId",
-          "linkTypeRid": "ri.ActorManifest.actor-authorizes-plan.ProbePlan",
+          "linkTypeRid": "ri.ActorManifest.manifest-governs-plan.ProbePlan",
           "objectTypeApiName": "ActorManifest",
-          "status": "ACTIVE"
-        },
-        {
-          "apiName": "validationTests",
-          "cardinality": "MANY",
-          "displayName": "validationTests",
-          "linkTypeRid": "ri.ProbePlan.plan-validated-by-test.ContractTest",
-          "objectTypeApiName": "ContractTest",
           "status": "ACTIVE"
         }
       ],
@@ -1707,7 +2013,7 @@
         "aliases": [],
         "apiName": "ProbePlan",
         "datasources": [],
-        "description": "A pure plan artifact describing a sequence of probing effects without executing them.",
+        "description": "A structured plan aggregating multiple effect descriptions into a coherent probing sequence for authorized red-team operations.",
         "displayName": "Probe Plan",
         "icon": {
           "color": "#2D72D2",
@@ -1717,6 +2023,18 @@
         "pluralDisplayName": "",
         "primaryKey": "planId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.ProbePlan.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1765,24 +2083,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isActive": {
-            "dataType": {
-              "type": "boolean"
-            },
-            "displayName": "IsActive",
-            "rid": "ri.ProbePlan.isActive",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
           "manifestId": {
             "dataType": {
               "type": "string"
             },
             "displayName": "ManifestId",
             "rid": "ri.ProbePlan.manifestId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.ProbePlan.ontologyVerificationState",
             "status": {
               "type": "active"
             },
@@ -1813,12 +2131,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "targetScope": {
+          "repositoryAnchorId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "TargetScope",
-            "rid": "ri.ProbePlan.targetScope",
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.ProbePlan.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "riskScore": {
+            "dataType": {
+              "type": "double"
+            },
+            "displayName": "RiskScore",
+            "rid": "ri.ProbePlan.riskScore",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "totalEffects": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "TotalEffects",
+            "rid": "ri.ProbePlan.totalEffects",
             "status": {
               "type": "active"
             },
@@ -1855,54 +2197,176 @@
         "titleProperty": "planId"
       },
       "sharedPropertyTypeMapping": {}
+    },
+    "gov.RepositoryAnchor": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "akumaProbePlanningGovernedRecords",
+          "cardinality": "MANY",
+          "displayName": "akumaProbePlanningGovernedRecords",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.akuma-probe-planning-to-repository-anchor.ActorManifest",
+          "objectTypeApiName": "ActorManifest",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "gov.RepositoryAnchor",
+        "datasources": [],
+        "displayName": "Repository Anchor",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "repoId",
+        "properties": {
+          "org": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Owned Organization",
+            "rid": "ri.gov.RepositoryAnchor.org",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repoId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Repository ID",
+            "rid": "ri.gov.RepositoryAnchor.repoId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "verificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Verification State",
+            "rid": "ri.gov.RepositoryAnchor.verificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.gov.RepositoryAnchor",
+        "status": "ACTIVE",
+        "titleProperty": "repoId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "oac.SekaiShushuDomain": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "akumaProbePlanningDomainItems",
+          "cardinality": "MANY",
+          "displayName": "akumaProbePlanningDomainItems",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.akuma-probe-planning-to-canonical-parent.ActorManifest",
+          "objectTypeApiName": "ActorManifest",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "oac.SekaiShushuDomain",
+        "datasources": [],
+        "displayName": "Sekai Shushu Domain",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "domainId",
+        "properties": {
+          "canonicalCode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Code",
+            "rid": "ri.oac.SekaiShushuDomain.canonicalCode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "domainId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Parent ID",
+            "rid": "ri.oac.SekaiShushuDomain.domainId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.oac.SekaiShushuDomain",
+        "status": "ACTIVE",
+        "titleProperty": "domainId"
+      },
+      "sharedPropertyTypeMapping": {}
     }
   },
   "ontology": {
     "apiName": "cloudItonamiAppItonamiAkuma",
-    "description": "Ontology for the pure-function probe planning boundary of the akuma actor, which describes authorized red-team probing effects without executing them.",
-    "displayName": "Akuma Murakumo Probe Planning Boundary",
+    "description": "Governed ontology for the akuma pure-function probe-planning boundary, where effect descriptions are authored and validated but never executed within this repository.",
+    "displayName": "Akuma Probe Planning Ontology",
     "rid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-akuma-v1"
   },
   "queryTypes": {},
   "sharedPropertyTypes": {
-    "egressPermitted": {
-      "apiName": "egressPermitted",
+    "gov.egressPermitted": {
+      "apiName": "gov.egressPermitted",
       "dataType": {
         "type": "boolean"
       },
-      "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-      "displayName": "Egress Permitted",
-      "rid": "ri.spt.egressPermitted",
+      "displayName": "gov.egressPermitted",
+      "rid": "ri.spt.gov.egressPermitted",
       "typeClasses": []
     },
-    "executionMode": {
-      "apiName": "executionMode",
+    "gov.executionMode": {
+      "apiName": "gov.executionMode",
       "dataType": {
         "type": "string"
       },
-      "description": "Palantir OSDK governed execution mode.",
-      "displayName": "Execution Mode",
-      "rid": "ri.spt.executionMode",
+      "displayName": "gov.executionMode",
+      "rid": "ri.spt.gov.executionMode",
       "typeClasses": []
     },
-    "governanceStatus": {
-      "apiName": "governanceStatus",
+    "gov.governanceStatus": {
+      "apiName": "gov.governanceStatus",
       "dataType": {
         "type": "string"
       },
-      "description": "Fail-closed OSDK governance state.",
-      "displayName": "Governance Status",
-      "rid": "ri.spt.governanceStatus",
+      "displayName": "gov.governanceStatus",
+      "rid": "ri.spt.gov.governanceStatus",
       "typeClasses": []
     },
-    "validationDigest": {
-      "apiName": "validationDigest",
+    "gov.validationDigest": {
+      "apiName": "gov.validationDigest",
       "dataType": {
         "type": "string"
       },
-      "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-      "displayName": "Validation Digest",
-      "rid": "ri.spt.validationDigest",
+      "displayName": "gov.validationDigest",
+      "rid": "ri.spt.gov.validationDigest",
       "typeClasses": []
     }
   },

@@ -1,0 +1,42 @@
+; Markdown Documentation OaC Manifest for cloud-itonami/app-itonami-akuma
+; Metadata + SHA-256 index only (full-text-held: false, ADR-0093 safe).
+
+(ontology cloud.itonami.akumaprobeplanning.docs
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:authority "cloud-itonami/app-itonami-akuma")
+  (:imports ["lang/ontology-as-code.kotoba" "west-manifest/docs/process-cycle/ontology/oac/governance-core.kotoba"])
+  (:md-count 5)
+  (:full-text-held false)
+
+  (instance :gov/DocumentationArtifact :md/doc-1
+    (:md/path "AGENTS.md")
+    (:md/role :doc)
+    (:md/bytes 5465)
+    (:md/sha256 "7f6509825bfabea26aced603d9ed0bbad88aa0fcb4434a856c8aaf4b637f4b60"))
+
+  (instance :gov/DocumentationArtifact :md/doc-2
+    (:md/path "MIGRATION-TODO.md")
+    (:md/role :doc)
+    (:md/bytes 997)
+    (:md/sha256 "5975b82ec92baf78062f99861977b39d22bd89bd4618208cb33ef739521bffe2"))
+
+  (instance :gov/DocumentationArtifact :md/doc-3
+    (:md/path "README.md")
+    (:md/role :readme)
+    (:md/bytes 6552)
+    (:md/sha256 "d18b19df98eff2864d431df48d24ef5010f760178b1331e6078b904ce71c3646"))
+
+  (instance :gov/DocumentationArtifact :md/doc-4
+    (:md/path "actor-manifest.jsonld.CHARTER-VIOLATION.md")
+    (:md/role :doc)
+    (:md/bytes 245)
+    (:md/sha256 "865614727e9c037d7bc45d143c9184e0570c01e865840b299cfa97713da9a325"))
+
+  (instance :gov/DocumentationArtifact :md/doc-5
+    (:md/path "docs/operator-quickstart.md")
+    (:md/role :doc)
+    (:md/bytes 5722)
+    (:md/sha256 "634cb3765fca594c6ee04fb2ddeb52441cdc696ed189b7a64796411d7fb62369"))
+
+)

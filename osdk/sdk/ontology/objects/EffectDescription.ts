@@ -2,6 +2,7 @@ import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { ProbePlan } from './ProbePlan.js';
+import type { ContractTest } from './ContractTest.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,24 +18,42 @@ import type {
 
 export namespace EffectDescription {
   export type PropertyKeys =
+    | 'authoredAt'
+    | 'canonicalTargetId'
     | 'createdAt'
+    | 'effectCategory'
     | 'effectId'
-    | 'effectPayload'
-    | 'effectType'
     | 'egressPermitted'
     | 'executionMode'
-    | 'generatedAt'
     | 'governanceStatus'
     | 'isExecutable'
+    | 'ontologyVerificationState'
     | 'planId'
+    | 'repositoryAnchorId'
+    | 'targetSurface'
+    | 'testId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
     readonly containingPlan: $SingleLinkAccessor<ProbePlan>;
+    readonly coveringTest: $SingleLinkAccessor<ContractTest>;
+    readonly validatingTests: ContractTest.ObjectSet;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'AuthoredAt'
+     */
+    readonly authoredAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -44,21 +63,15 @@ export namespace EffectDescription {
     /**
      *   property status: active
      *
+     *   display name: 'EffectCategory'
+     */
+    readonly effectCategory: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'EffectId'
      */
     readonly effectId: $PropType['string'];
-    /**
-     *   property status: active
-     *
-     *   display name: 'EffectPayload'
-     */
-    readonly effectPayload: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'EffectType'
-     */
-    readonly effectType: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -74,12 +87,6 @@ export namespace EffectDescription {
     /**
      *   property status: active
      *
-     *   display name: 'GeneratedAt'
-     */
-    readonly generatedAt: $PropType['timestamp'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'GovernanceStatus'
      */
     readonly governanceStatus: $PropType['string'] | undefined;
@@ -92,9 +99,33 @@ export namespace EffectDescription {
     /**
      *   property status: active
      *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'PlanId'
      */
     readonly planId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TargetSurface'
+     */
+    readonly targetSurface: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TestId'
+     */
+    readonly testId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -137,7 +168,7 @@ export interface EffectDescription extends $ObjectTypeDefinition {
     strictProps: EffectDescription.StrictProps;
     requiredProps: 'effectId';
     apiName: 'EffectDescription';
-    description: 'A declarative description of a probing effect returned by murakumo pure functions.';
+    description: 'Pure-function output describing a probe effect without executing it; the core artifact produced by akuma.murakumo.';
     displayName: 'Effect Description';
     icon: {
       type: 'blueprint';
@@ -146,18 +177,32 @@ export interface EffectDescription extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
       containingPlan: $ObjectMetadata.Link<ProbePlan, false>;
+      coveringTest: $ObjectMetadata.Link<ContractTest, false>;
+      validatingTests: $ObjectMetadata.Link<ContractTest, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'effectId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'AuthoredAt'
+       */
+      authoredAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -167,21 +212,15 @@ export interface EffectDescription extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'EffectCategory'
+       */
+      effectCategory: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'EffectId'
        */
       effectId: $PropertyDef<'string', 'non-nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'EffectPayload'
-       */
-      effectPayload: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'EffectType'
-       */
-      effectType: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -197,12 +236,6 @@ export interface EffectDescription extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'GeneratedAt'
-       */
-      generatedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'GovernanceStatus'
        */
       governanceStatus: $PropertyDef<'string', 'nullable', 'single'>;
@@ -215,9 +248,33 @@ export interface EffectDescription extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'PlanId'
        */
       planId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TargetSurface'
+       */
+      targetSurface: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TestId'
+       */
+      testId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

@@ -2,102 +2,126 @@
 ; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
 ; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
 
-(ontology cloud.itonami.akumamurakumoprobeplanning.ontology
+(ontology cloud.itonami.akumaprobeplanning.ontology
   (:version 1)
   (:schema-version "kotoba/oac/v1")
   (:status :active-companion)
-  (:as-of "2026-12-15")
+  (:verification-state :hypothesis)
+  (:as-of "2026-12-16")
   (:authority "cloud-itonami/app-itonami-akuma")
-  (:iri-base "https://itonami.cloud/ns/akuma-murakumo-probe-planning#")
+  (:iri-base "https://itonami.cloud/ns/akuma-probe-planning#")
+  (:imports ["lang/ontology-as-code.kotoba" "west-manifest/docs/process-cycle/ontology/oac/governance-core.kotoba" "itonami/ontology/oac-keisan-shushu.kotoba"])
 
-  (class :akuma-murakumo-probe-planning/ProbePlan
+  (class :akuma-probe-planning/ActorManifest
     (:extends [:kotoba/Resource])
-    (:implements [:akuma-murakumo-probe-planning/DomainGovernedArtifact])
-    (:primary-key :akuma-murakumo-probe-planning/planId)
-    (:required [:akuma-murakumo-probe-planning/planId :akuma-murakumo-probe-planning/planName :akuma-murakumo-probe-planning/targetScope :akuma-murakumo-probe-planning/isActive :akuma-murakumo-probe-planning/manifestId])
-    (:invariant "No function in this boundary performs I/O, network access, file reads, or shell execution.")
-    (:meaning "Pure planning boundary that returns effect descriptions without side effects"))
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :akuma-probe-planning/manifestId)
+    (:required [:akuma-probe-planning/manifestId :akuma-probe-planning/actorDid :akuma-probe-planning/governanceCharterVersion :akuma-probe-planning/lastPublishedAt])
+    (:invariant "No function in this ontology may perform network I/O, file reads, or shell execution; all effects are declarative descriptions only.")
+    (:meaning "Pure-function planning boundary that produces effect descriptions without executing them"))
 
-  (class :akuma-murakumo-probe-planning/EffectDescription
+  (class :akuma-probe-planning/EffectDescription
     (:extends [:kotoba/Resource])
-    (:implements [:akuma-murakumo-probe-planning/DomainGovernedArtifact])
-    (:primary-key :akuma-murakumo-probe-planning/effectId)
-    (:required [:akuma-murakumo-probe-planning/effectId :akuma-murakumo-probe-planning/effectType :akuma-murakumo-probe-planning/effectPayload :akuma-murakumo-probe-planning/isExecutable :akuma-murakumo-probe-planning/generatedAt :akuma-murakumo-probe-planning/planId])
-    (:invariant "Every effect description must declare its type and payload; execution is always external to this boundary.")
-    (:meaning "Contract governing the shape and semantics of effect descriptions"))
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :akuma-probe-planning/effectId)
+    (:required [:akuma-probe-planning/effectId :akuma-probe-planning/targetSurface :akuma-probe-planning/effectCategory :akuma-probe-planning/isExecutable :akuma-probe-planning/authoredAt :akuma-probe-planning/planId :akuma-probe-planning/testId])
+    (:invariant "Every governed artifact must reference a valid ActorManifest with a published DID and a non-null governanceCharterVersion.")
+    (:meaning "Any ontology object that carries governance metadata and charter compliance declarations"))
 
-  (class :akuma-murakumo-probe-planning/ActorManifest
+  (class :akuma-probe-planning/ProbePlan
     (:extends [:kotoba/Resource])
-    (:implements [:akuma-murakumo-probe-planning/DomainGovernedArtifact])
-    (:primary-key :akuma-murakumo-probe-planning/manifestId)
-    (:required [:akuma-murakumo-probe-planning/manifestId :akuma-murakumo-probe-planning/actorName :akuma-murakumo-probe-planning/didDocument :akuma-murakumo-probe-planning/governanceCharter :akuma-murakumo-probe-planning/manifestVersion])
-    (:invariant "An actor manifest must reference a valid DID document and a recognized governance charter.")
-    (:meaning "Binding between actor identity and governance charter"))
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :akuma-probe-planning/planId)
+    (:required [:akuma-probe-planning/planId :akuma-probe-planning/planName :akuma-probe-planning/totalEffects :akuma-probe-planning/riskScore :akuma-probe-planning/manifestId])
+    (:invariant "An EffectDescription with isExecutable=true must have a validationDigest that matches a passing ContractTest; otherwise the effect is reject")
+    (:meaning "Enforces that effect descriptions remain non-executable within the akuma repository boundary"))
 
-  (class :akuma-murakumo-probe-planning/ContractTest
+  (class :akuma-probe-planning/ContractTest
     (:extends [:kotoba/Resource])
-    (:implements [:akuma-murakumo-probe-planning/DomainGovernedArtifact])
-    (:primary-key :akuma-murakumo-probe-planning/testId)
-    (:required [:akuma-murakumo-probe-planning/testId :akuma-murakumo-probe-planning/testName :akuma-murakumo-probe-planning/assertionCount :akuma-murakumo-probe-planning/isPassing :akuma-murakumo-probe-planning/lastRunAt :akuma-murakumo-probe-planning/planId])
-    (:invariant "Every public function in murakumo must have at least one corresponding contract test assertion.")
-    (:meaning "Invariant ensuring contract tests cover the planning boundary"))
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :akuma-probe-planning/testId)
+    (:required [:akuma-probe-planning/testId :akuma-probe-planning/testName :akuma-probe-planning/assertionCount :akuma-probe-planning/allPassed :akuma-probe-planning/lastRunAt :akuma-probe-planning/effectId])
+    (:invariant "A MigrationTask cannot have a non-null resolvedAt while isResolved is false; resolution requires both flags to be consistent.")
+    (:meaning "Tracks the lifecycle of migration tasks from open to resolved state"))
 
-  (class :akuma-murakumo-probe-planning/MigrationTask
+  (class :akuma-probe-planning/MigrationTask
     (:extends [:kotoba/Resource])
-    (:implements [:akuma-murakumo-probe-planning/DomainGovernedArtifact])
-    (:primary-key :akuma-murakumo-probe-planning/taskId)
-    (:required [:akuma-murakumo-probe-planning/taskId :akuma-murakumo-probe-planning/taskDescription :akuma-murakumo-probe-planning/isResolved :akuma-murakumo-probe-planning/priority :akuma-murakumo-probe-planning/openedAt :akuma-murakumo-probe-planning/manifestId])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :akuma-probe-planning/taskId)
+    (:required [:akuma-probe-planning/taskId :akuma-probe-planning/taskDescription :akuma-probe-planning/priority :akuma-probe-planning/isResolved :akuma-probe-planning/resolvedAt :akuma-probe-planning/manifestId])
     (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
-    (:meaning "An outstanding task from the migration TODO list."))
+    (:meaning "An outstanding migration task tracked in MIGRATION-TODO.md for transitioning akuma artifacts to the target platform."))
 
-  (relation :akuma-murakumo-probe-planning/planContainsEffect
-    (:from :akuma-murakumo-probe-planning/ProbePlan)
-    (:to :akuma-murakumo-probe-planning/EffectDescription)
-    (:foreign-key :akuma-murakumo-probe-planning/planId))
+  (relation :akuma-probe-planning/planContainsEffect
+    (:from :akuma-probe-planning/ProbePlan)
+    (:to :akuma-probe-planning/EffectDescription)
+    (:foreign-key :akuma-probe-planning/planId))
 
-  (relation :akuma-murakumo-probe-planning/actorAuthorizesPlan
-    (:from :akuma-murakumo-probe-planning/ActorManifest)
-    (:to :akuma-murakumo-probe-planning/ProbePlan)
-    (:foreign-key :akuma-murakumo-probe-planning/manifestId))
+  (relation :akuma-probe-planning/effectValidatedBy
+    (:from :akuma-probe-planning/EffectDescription)
+    (:to :akuma-probe-planning/ContractTest)
+    (:foreign-key :akuma-probe-planning/effectId))
 
-  (relation :akuma-murakumo-probe-planning/planValidatedByTest
-    (:from :akuma-murakumo-probe-planning/ProbePlan)
-    (:to :akuma-murakumo-probe-planning/ContractTest)
-    (:foreign-key :akuma-murakumo-probe-planning/planId))
+  (relation :akuma-probe-planning/manifestGovernsPlan
+    (:from :akuma-probe-planning/ActorManifest)
+    (:to :akuma-probe-planning/ProbePlan)
+    (:foreign-key :akuma-probe-planning/manifestId))
 
-  (relation :akuma-murakumo-probe-planning/actorTracksMigration
-    (:from :akuma-murakumo-probe-planning/ActorManifest)
-    (:to :akuma-murakumo-probe-planning/MigrationTask)
-    (:foreign-key :akuma-murakumo-probe-planning/manifestId))
+  (relation :akuma-probe-planning/manifestTracksMigration
+    (:from :akuma-probe-planning/ActorManifest)
+    (:to :akuma-probe-planning/MigrationTask)
+    (:foreign-key :akuma-probe-planning/manifestId))
 
-  (action :akuma-murakumo-probe-planning/generate-probe-plan
-    (:target :akuma-murakumo-probe-planning/ProbePlan)
+  (relation :akuma-probe-planning/testCoversEffect
+    (:from :akuma-probe-planning/ContractTest)
+    (:to :akuma-probe-planning/EffectDescription)
+    (:foreign-key :akuma-probe-planning/testId))
+
+  (cross-relation :akuma-probe-planning/akumaProbePlanningToRepositoryAnchor
+    (:from :akuma-probe-planning/ActorManifest)
+    (:target-ontology "west-manifest.governance-core")
+    (:to :gov/RepositoryAnchor)
+    (:foreign-key :akuma-probe-planning/repositoryAnchorId))
+
+  (cross-relation :akuma-probe-planning/akumaProbePlanningToCanonicalParent
+    (:from :akuma-probe-planning/ActorManifest)
+    (:target-ontology "itonami.oac.keisan.shushu")
+    (:to :oac/SekaiShushuDomain)
+    (:foreign-key :akuma-probe-planning/canonicalTargetId))
+
+  (action :akuma-probe-planning/publish-actor-manifest
+    (:target :akuma-probe-planning/ActorManifest)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Create a new probe plan artifact describing authorized probing effects."))
+    (:meaning "Publishes or updates the actor-manifest.jsonld with current governance declarations and DID identity."))
 
-  (action :akuma-murakumo-probe-planning/describe-effect
-    (:target :akuma-murakumo-probe-planning/EffectDescription)
+  (action :akuma-probe-planning/generate-probe-plan
+    (:target :akuma-probe-planning/ProbePlan)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Record a new effect description produced by the murakumo planning boundary."))
+    (:meaning "Creates a new probe plan by aggregating validated effect descriptions into a coherent probing sequence."))
 
-  (action :akuma-murakumo-probe-planning/validate-contract
-    (:target :akuma-murakumo-probe-planning/ContractTest)
+  (action :akuma-probe-planning/validate-contract
+    (:target :akuma-probe-planning/ContractTest)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Run and record the result of a contract test against the planning boundary."))
+    (:meaning "Runs the contract test suite against akuma.murakumo to verify pure-function boundaries are maintained."))
 
-  (action :akuma-murakumo-probe-planning/resolve-migration-task
-    (:target :akuma-murakumo-probe-planning/MigrationTask)
+  (action :akuma-probe-planning/resolve-migration-task
+    (:target :akuma-probe-planning/MigrationTask)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Mark a migration task as resolved."))
+    (:meaning "Marks a migration task from MIGRATION-TODO.md as resolved and records the resolution timestamp."))
 
-  (action :akuma-murakumo-probe-planning/publish-actor-manifest
-    (:target :akuma-murakumo-probe-planning/ActorManifest)
+  (action :akuma-probe-planning/describe-effect
+    (:target :akuma-probe-planning/EffectDescription)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Publish or update the actor manifest with governance declarations."))
+    (:meaning "Invokes the akuma.murakumo planning boundary to produce a new effect description from probe input parameters."))
 
 )

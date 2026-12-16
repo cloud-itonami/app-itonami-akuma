@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { ProbePlan } from './ProbePlan.js';
+import type { EffectDescription } from './EffectDescription.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,24 +17,34 @@ import type {
 
 export namespace ContractTest {
   export type PropertyKeys =
+    | 'allPassed'
     | 'assertionCount'
+    | 'canonicalTargetId'
     | 'createdAt'
+    | 'effectId'
     | 'egressPermitted'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isPassing'
     | 'lastRunAt'
-    | 'planId'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'testId'
     | 'testName'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly validatedPlan: $SingleLinkAccessor<ProbePlan>;
+    readonly coveredEffects: EffectDescription.ObjectSet;
+    readonly validatedEffect: $SingleLinkAccessor<EffectDescription>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'AllPassed'
+     */
+    readonly allPassed: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
@@ -44,9 +54,21 @@ export namespace ContractTest {
     /**
      *   property status: active
      *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'CreatedAt'
      */
     readonly createdAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'EffectId'
+     */
+    readonly effectId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -68,21 +90,21 @@ export namespace ContractTest {
     /**
      *   property status: active
      *
-     *   display name: 'IsPassing'
-     */
-    readonly isPassing: $PropType['boolean'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'LastRunAt'
      */
     readonly lastRunAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'PlanId'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly planId: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -137,7 +159,7 @@ export interface ContractTest extends $ObjectTypeDefinition {
     strictProps: ContractTest.StrictProps;
     requiredProps: 'testId';
     apiName: 'ContractTest';
-    description: 'A test case validating the contract of the murakumo planning boundary.';
+    description: 'A test case validating the pure-function contract of akuma.murakumo, ensuring effect descriptions remain non-executing.';
     displayName: 'Contract Test';
     icon: {
       type: 'blueprint';
@@ -146,18 +168,25 @@ export interface ContractTest extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      validatedPlan: $ObjectMetadata.Link<ProbePlan, false>;
+      coveredEffects: $ObjectMetadata.Link<EffectDescription, true>;
+      validatedEffect: $ObjectMetadata.Link<EffectDescription, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'testId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'AllPassed'
+       */
+      allPassed: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -167,9 +196,21 @@ export interface ContractTest extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'CreatedAt'
        */
       createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'EffectId'
+       */
+      effectId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -191,21 +232,21 @@ export interface ContractTest extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsPassing'
-       */
-      isPassing: $PropertyDef<'boolean', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'LastRunAt'
        */
       lastRunAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PlanId'
+       *   display name: 'OntologyVerificationState'
        */
-      planId: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

@@ -17,24 +17,33 @@ import type {
 
 export namespace MigrationTask {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'executionMode'
     | 'governanceStatus'
     | 'isResolved'
     | 'manifestId'
-    | 'openedAt'
+    | 'ontologyVerificationState'
     | 'priority'
+    | 'repositoryAnchorId'
+    | 'resolvedAt'
     | 'taskDescription'
     | 'taskId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly trackingActor: $SingleLinkAccessor<ActorManifest>;
+    readonly trackingManifest: $SingleLinkAccessor<ActorManifest>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -74,15 +83,27 @@ export namespace MigrationTask {
     /**
      *   property status: active
      *
-     *   display name: 'OpenedAt'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly openedAt: $PropType['timestamp'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'Priority'
      */
     readonly priority: $PropType['integer'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ResolvedAt'
+     */
+    readonly resolvedAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -137,7 +158,7 @@ export interface MigrationTask extends $ObjectTypeDefinition {
     strictProps: MigrationTask.StrictProps;
     requiredProps: 'taskId';
     apiName: 'MigrationTask';
-    description: 'An outstanding task from the migration TODO list.';
+    description: 'An outstanding migration task tracked in MIGRATION-TODO.md for transitioning akuma artifacts to the target platform.';
     displayName: 'Migration Task';
     icon: {
       type: 'blueprint';
@@ -146,18 +167,24 @@ export interface MigrationTask extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      trackingActor: $ObjectMetadata.Link<ActorManifest, false>;
+      trackingManifest: $ObjectMetadata.Link<ActorManifest, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'taskId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -197,15 +224,27 @@ export interface MigrationTask extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'OpenedAt'
+       *   display name: 'OntologyVerificationState'
        */
-      openedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'Priority'
        */
       priority: $PropertyDef<'integer', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ResolvedAt'
+       */
+      resolvedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *

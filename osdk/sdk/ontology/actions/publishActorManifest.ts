@@ -11,10 +11,16 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace publishActorManifest {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    actorName: {
-      displayName: 'ActorName';
+    actorDid: {
+      displayName: 'ActorDid';
       multiplicity: false;
       nullable: false;
+      type: 'string';
+    };
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
       type: 'string';
     };
     createdAt: {
@@ -22,12 +28,6 @@ export namespace publishActorManifest {
       multiplicity: false;
       nullable: false;
       type: 'timestamp';
-    };
-    didDocument: {
-      displayName: 'DidDocument';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
     };
     egressPermitted: {
       displayName: 'EgressPermitted';
@@ -41,8 +41,8 @@ export namespace publishActorManifest {
       nullable: false;
       type: 'string';
     };
-    governanceCharter: {
-      displayName: 'GovernanceCharter';
+    governanceCharterVersion: {
+      displayName: 'GovernanceCharterVersion';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -53,17 +53,29 @@ export namespace publishActorManifest {
       nullable: false;
       type: 'string';
     };
+    lastPublishedAt: {
+      displayName: 'LastPublishedAt';
+      multiplicity: false;
+      nullable: false;
+      type: 'timestamp';
+    };
     manifestId: {
       displayName: 'ManifestId';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    manifestVersion: {
-      displayName: 'ManifestVersion';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
-      type: 'integer';
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -80,26 +92,30 @@ export namespace publishActorManifest {
   };
 
   /**
-   * Publish or update the actor manifest with governance declarations.
+   * Publishes or updates the actor-manifest.jsonld with current governance declarations and DID identity.
    */
   export interface Params {
-    readonly actorName: ActionParam.PrimitiveType<'string'>;
+    readonly actorDid: ActionParam.PrimitiveType<'string'>;
+
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
-
-    readonly didDocument: ActionParam.PrimitiveType<'string'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
-    readonly governanceCharter: ActionParam.PrimitiveType<'string'>;
+    readonly governanceCharterVersion: ActionParam.PrimitiveType<'string'>;
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
+    readonly lastPublishedAt: ActionParam.PrimitiveType<'timestamp'>;
+
     readonly manifestId: ActionParam.PrimitiveType<'string'>;
 
-    readonly manifestVersion?: ActionParam.PrimitiveType<'integer'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -109,7 +125,7 @@ export namespace publishActorManifest {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Publish or update the actor manifest with governance declarations.
+     * Publishes or updates the actor-manifest.jsonld with current governance declarations and DID identity.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: publishActorManifest.Params,
@@ -124,28 +140,30 @@ export namespace publishActorManifest {
 }
 
 /**
- * Publish or update the actor manifest with governance declarations.
+ * Publishes or updates the actor-manifest.jsonld with current governance declarations and DID identity.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"string">} actorName
+ * @param {ActionParam.PrimitiveType<"string">} actorDid
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
- * @param {ActionParam.PrimitiveType<"string">} didDocument
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} executionMode
- * @param {ActionParam.PrimitiveType<"string">} governanceCharter
+ * @param {ActionParam.PrimitiveType<"string">} governanceCharterVersion
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
+ * @param {ActionParam.PrimitiveType<"timestamp">} lastPublishedAt
  * @param {ActionParam.PrimitiveType<"string">} manifestId
- * @param {ActionParam.PrimitiveType<"integer">} [manifestVersion]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface publishActorManifest extends ActionDefinition<publishActorManifest.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'publishActorManifest';
-    description: 'Publish or update the actor manifest with governance declarations.';
+    description: 'Publishes or updates the actor-manifest.jsonld with current governance declarations and DID identity.';
     displayName: 'Publish Actor Manifest';
     modifiedEntities: {
       ActorManifest: {

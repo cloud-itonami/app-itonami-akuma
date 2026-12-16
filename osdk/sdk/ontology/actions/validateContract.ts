@@ -11,17 +11,35 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace validateContract {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    allPassed: {
+      displayName: 'AllPassed';
+      multiplicity: false;
+      nullable: false;
+      type: 'boolean';
+    };
     assertionCount: {
       displayName: 'AssertionCount';
       multiplicity: false;
       nullable: false;
       type: 'integer';
     };
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
       nullable: false;
       type: 'timestamp';
+    };
+    effectId: {
+      displayName: 'EffectId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     egressPermitted: {
       displayName: 'EgressPermitted';
@@ -41,20 +59,20 @@ export namespace validateContract {
       nullable: false;
       type: 'string';
     };
-    isPassing: {
-      displayName: 'IsPassing';
-      multiplicity: false;
-      nullable: false;
-      type: 'boolean';
-    };
     lastRunAt: {
       displayName: 'LastRunAt';
       multiplicity: false;
       nullable: true;
       type: 'timestamp';
     };
-    planId: {
-      displayName: 'PlanId';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
       multiplicity: false;
       nullable: true;
       type: 'string';
@@ -86,12 +104,18 @@ export namespace validateContract {
   };
 
   /**
-   * Run and record the result of a contract test against the planning boundary.
+   * Runs the contract test suite against akuma.murakumo to verify pure-function boundaries are maintained.
    */
   export interface Params {
+    readonly allPassed: ActionParam.PrimitiveType<'boolean'>;
+
     readonly assertionCount: ActionParam.PrimitiveType<'integer'>;
 
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
+
+    readonly effectId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
@@ -99,11 +123,11 @@ export namespace validateContract {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isPassing: ActionParam.PrimitiveType<'boolean'>;
-
     readonly lastRunAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
-    readonly planId?: ActionParam.PrimitiveType<'string'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly testId: ActionParam.PrimitiveType<'string'>;
 
@@ -117,7 +141,7 @@ export namespace validateContract {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Run and record the result of a contract test against the planning boundary.
+     * Runs the contract test suite against akuma.murakumo to verify pure-function boundaries are maintained.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: validateContract.Params,
@@ -132,20 +156,23 @@ export namespace validateContract {
 }
 
 /**
- * Run and record the result of a contract test against the planning boundary.
+ * Runs the contract test suite against akuma.murakumo to verify pure-function boundaries are maintained.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"boolean">} allPassed
  * @param {ActionParam.PrimitiveType<"integer">} assertionCount
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
+ * @param {ActionParam.PrimitiveType<"string">} [effectId]
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} isPassing
  * @param {ActionParam.PrimitiveType<"timestamp">} [lastRunAt]
- * @param {ActionParam.PrimitiveType<"string">} [planId]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"string">} testId
  * @param {ActionParam.PrimitiveType<"string">} testName
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
@@ -154,7 +181,7 @@ export namespace validateContract {
 export interface validateContract extends ActionDefinition<validateContract.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'validateContract';
-    description: 'Run and record the result of a contract test against the planning boundary.';
+    description: 'Runs the contract test suite against akuma.murakumo to verify pure-function boundaries are maintained.';
     displayName: 'Validate Contract';
     modifiedEntities: {
       ContractTest: {
